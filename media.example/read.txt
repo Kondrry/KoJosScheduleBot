@@ -1,0 +1,3 @@
+`pluv.png` is an optional file; you don’t have to create it (though you would need to edit lines 35–36 of `handlers/router.py`), or you can simply use any other image.
+replace weekdays images to yours.
+also rename this folder to 'media'
