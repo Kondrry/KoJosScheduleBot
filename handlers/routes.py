@@ -21,7 +21,7 @@ router = Router()
 @router.message(F.text == 'Перезапуск')
 async def start(msg: Message):
     await msg.answer('*Здарова*', parse_mode='Markdown', reply_markup=ReplyKeyboardMarkup(
-        keyboard=[[KeyboardButton(text='Перезапуск')], [KeyboardButton(text='Позырить расписание')]], resize_keyboard=True
+        keyboard=[[KeyboardButton(text='Перезапуск')], [KeyboardButton(text='Посмотреть расписание')]], resize_keyboard=True
     ))
     await msg.answer('*Выбери действие*', parse_mode='Markdown', reply_markup=InlineKeyboardMarkup(
             inline_keyboard=[
@@ -44,7 +44,7 @@ def get_schedule_day():
 
     return FSInputFile(f'media/{file_name}.png'), caption
 
-@router.message(F.text == 'Позырить расписание')
+@router.message(F.text == 'Посмотреть расписание')
 async def get_schedule(msg: Message):
     photo, caption = get_schedule_day()
     await msg.answer_photo(photo, caption) 
@@ -102,4 +102,4 @@ async def process_photo(msg: Message, bot: Bot, state: FSMContext):
 @router.message()
 async def handler(msg: Message):
     await msg.answer('Открываю меню...')
-    await start(msg) # неужели я додумался вызывать функцию а не делать еще две
+    await start(msg)
